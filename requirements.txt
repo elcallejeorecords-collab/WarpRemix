@@ -1,0 +1,8 @@
+numpy
+scipy
+librosa
+soundfile>=0.12
+sounddevice
+pyrubberband
+PySide6
+pyinstaller
