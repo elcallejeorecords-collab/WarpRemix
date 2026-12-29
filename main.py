@@ -122,6 +122,9 @@ class Main(QMainWindow):
         self.player.toggle()
 
     def tick(self):
+        if self.busy or getattr(self.wave, "loading", False):
+        self.wave.loading = self.busy
+        self.wave.update()
         on = bool(self.player.stream and self.player.stream.active)
         self.play.setText("PAUSA" if on else "PLAY")
         if not self.audio: return
