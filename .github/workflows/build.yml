@@ -27,9 +27,11 @@ jobs:
           Expand-Archive rb.zip rb
           Get-ChildItem rb -Recurse -Include *.exe,*.dll | Copy-Item -Destination dist/WarpRemix
 
+      - name: Comprobar la DLL
+        run: if (!(Test-Path dist/WarpRemix/_internal/sklearn/.libs/vcomp140.dll)) { throw "Falta vcomp140.dll" }
+
       - uses: actions/upload-artifact@v4
         with:
-          name: WarpRemix-Windows
+          name: WarpRemix-Windows-V2
           path: dist/WarpRemix
           include-hidden-files: true
-          
