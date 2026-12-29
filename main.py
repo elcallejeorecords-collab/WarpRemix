@@ -120,7 +120,7 @@ class Main(QMainWindow):
 
     def toggle(self):
         self.player.toggle()
-        
+
     def tick(self):
         if self.busy or getattr(self.wave, "loading", False):
             self.wave.loading = self.busy
@@ -133,11 +133,13 @@ class Main(QMainWindow):
         self.clock.setText(f"{int(now//60)}:{now%60:04.1f}")
         n = max(int((self.wave.beats <= now).sum()) - 1, 0)
         self.status.setText(f"{'WARPEADO' if self.warped.isChecked() else 'ORIGINAL'}   COMPÁS {n//4+1}  PULSO {n%4+1}   {self.bpm.value():.2f} BPM   Total {self.wave.dur:.1f} s")
+
+    def render(self):
         if not self.audio or not self.warped.isChecked():
             self.note.setText("Abre una pista y activa WARPEADO."); return
         t, (y, beats), fmt = self.track, self.audio, self.fmt.currentText()
         bpm = self.bpm.value() if len(beats) else t.bpm
-    def then(p): self.send.file = p; self.note.setText(f"Guardado: {p}\nArrastra el botón ámbar al Playlist.")
+        def then(p): self.send.file = p; self.note.setText(f"Guardado: {p}\nArrastra el botón ámbar al Playlist.")
         self.job(lambda: export(y, t.sr, t.path, bpm, self.out, fmt), then)
 
     def pick_out(self):
