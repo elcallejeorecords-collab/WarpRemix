@@ -31,3 +31,5 @@ jobs:
         with:
           name: WarpRemix-Windows
           path: dist/WarpRemix
+          include-hidden-files: true
+          
