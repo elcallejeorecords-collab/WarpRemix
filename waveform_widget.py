@@ -1,3 +1,4 @@
+import math, time
 import numpy as np
 from scipy.signal import butter, sosfilt
 from PySide6.QtCore import Qt, QPointF, Signal
@@ -33,6 +34,18 @@ class Waveform(QWidget):
 
     def paintEvent(self, _):
         p = QPainter(self); w, h = self.width(), self.height(); p.fillRect(self.rect(), QColor("#070b0f"))
+                if getattr(self, "loading", False):
+            t = time.monotonic()
+            for i, x in enumerate(range(0, w, 9)):
+                a = abs(math.sin(t*4 + i*.35) * math.sin(t*1.7 + i*.11))
+                bar = int(6 + a * h * .6)
+                p.fillRect(x, (h - bar) // 2, 5, bar, QColor(53, 224, 238, 60 + int(150*a)))
+            scan = int((t * .45 % 1) * w)
+            p.fillRect(scan, 0, 3, h, QColor("#ffa31f"))
+            p.fillRect(w//2 - 110, h//2 - 18, 220, 36, QColor("#070b0f"))
+            p.setPen(QColor("white"))
+            p.drawText(self.rect(), Qt.AlignCenter, "PROCESANDO AUDIO" + "." * (int(t*3) % 4))
+            return
         if self.peaks is None:
             p.setPen(QColor("#7d8b96")); p.drawText(self.rect(), Qt.AlignCenter, "Arrastra audio o una carpeta aquí"); return
         t0, span = self.view(); mid = h / 2
